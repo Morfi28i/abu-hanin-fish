@@ -1,0 +1,6 @@
+raw/
+tools/
+client/
+*.zip
+.claude/
+.DS_Store

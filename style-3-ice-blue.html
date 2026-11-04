@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-default-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cut">
+<title>أسماك أبو حنين | Ice Blue</title>
+<meta name="description" content="أسماك أبو حنين — للمأكولات البحرية وجميع أنواع الأسماك الطازجة. المنيو والأسعار والطلب على واتساب.">
+<meta name="theme-color" content="#eef6ff">
+<script src="assets/boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Lemonada:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/cover-sm.jpg">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root[data-theme=light]{
+  --bg:#eef6ff;--bg2:#ffffff;--ink:#0a1b3d;--muted:#5b6b86;--accent:#2f5bff;--daily:#2a50e8;--aqua:#00bfb3;--sun:#ffb547;--on-accent:#fff;
+  --card:#ffffff;--card-solid:#ffffff;--chip:#e2edfc;--line:#d6e3f5;--line-strong:#2f5bff;
+  --bar-bg:rgba(238,246,255,.82);--bar-bg-solid:#eef6ff;--shadow-hover:0 26px 50px -24px rgba(47,91,255,.45);--blob1:#bcd3ff;--blob2:#b5f3ec;--blob3:#ffe1b0;--glass:rgba(255,255,255,.72)
+}
+:root[data-theme=dark]{
+  --bg:#071226;--bg2:#0b1931;--ink:#e8f1ff;--muted:#8ea3c4;--accent:#3d64f5;--daily:#8aa6ff;--aqua:#2ee6d6;--sun:#ffc266;--on-accent:#fff;
+  --card:#0e1d38;--card-solid:#0e1d38;--chip:#15264a;--line:#1c3058;--line-strong:#5b82ff;
+  --bar-bg:rgba(7,18,38,.82);--bar-bg-solid:#071226;--shadow-hover:0 26px 50px -24px rgba(46,230,214,.35);--blob1:#1b3a8a;--blob2:#0b5a63;--blob3:#3b2a6b;--glass:rgba(14,29,56,.72)
+}
+:root{--price:var(--accent);}
+:root[data-theme=dark]{--price:#8aa6ff}
+:root{--font:"Almarai",system-ui,sans-serif;--display:"Lemonada","Almarai",sans-serif;--bar-top:70px;--r-card:26px}
+.grad{background:linear-gradient(90deg,var(--accent),var(--aqua),var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gm 5s linear infinite}
+@keyframes gm{to{background-position:-200% 0}}
+.lite .grad{animation:none}
+.btn{box-shadow:0 12px 26px -12px var(--accent)}
+.btn.aqua{background:var(--aqua);color:#032b28}
+
+/* Loader: wave filling a circle */
+.loader .bowl{width:120px;height:120px;border-radius:50%;position:relative;overflow:hidden;box-shadow:0 0 0 4px var(--chip)}
+.loader .bowl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:.25}
+.loader .bowl::before,.loader .bowl::after{content:"";position:absolute;left:-50%;width:200%;height:200%;top:100%;border-radius:42%;background:var(--accent);opacity:.85;animation:fill 1.6s ease-in-out forwards,rot 3s linear infinite}
+.loader .bowl::after{background:var(--aqua);opacity:.6;border-radius:38%;animation-duration:1.8s,4s}
+@keyframes fill{to{top:20%}}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* Nav */
+.nav{position:fixed;top:0;inset-inline:0;transition:background .3s,box-shadow .3s}
+.scrolled .nav{background:var(--bar-bg);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 8px 30px -20px rgba(10,27,61,.35)}
+.lite.scrolled .nav{background:var(--bar-bg-solid);backdrop-filter:none}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.15rem}
+.brand img{width:44px;height:44px;border-radius:14px;object-fit:cover;object-position:50% 35%;animation:wob 4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-8deg) scale(1.05)}}
+.links{display:flex;gap:4px;margin-inline-start:auto;padding:5px;border-radius:999px;background:var(--glass);border:1px solid var(--line)}
+.links a{padding:.45em 1em;border-radius:999px;font-weight:700;font-size:.92rem;transition:background .25s,color .25s}
+.links a:hover{background:var(--accent);color:#fff}
+.nav .order{padding:.6em 1.2em;font-size:.9rem}
+@media(max-width:860px){.links{display:none}.ctrls{margin-inline-start:auto}.nav .order{display:none}}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;padding:110px 0 120px;overflow:hidden;isolation:isolate;display:grid;align-items:center}
+.mesh{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.mesh i{position:absolute;border-radius:50%;width:60vmax;height:60vmax;opacity:.7;background:radial-gradient(circle,var(--c) 0,transparent 65%);animation:drift 18s ease-in-out infinite alternate}
+.mesh i:nth-child(1){--c:var(--blob1);top:-25vmax;inset-inline-start:-15vmax}
+.mesh i:nth-child(2){--c:var(--blob2);bottom:-30vmax;inset-inline-end:-10vmax;animation-delay:-6s}
+.mesh i:nth-child(3){--c:var(--blob3);top:20%;left:35%;width:35vmax;height:35vmax;opacity:.5;animation-delay:-12s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.lite .mesh i{animation:none}
+.bub{position:absolute;bottom:-40px;width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid var(--accent);opacity:.35;left:var(--x);animation:rise var(--t) linear infinite;animation-delay:var(--dl);z-index:-1}
+@keyframes rise{to{transform:translateY(-110vh) translateX(30px)}}
+.lite .bub{display:none}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:.5em 1.1em;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-weight:800;font-size:.9rem;animation:pop2 .8s .2s cubic-bezier(.3,1.6,.5,1) both}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 0 var(--aqua);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px transparent}}
+@keyframes pop2{from{opacity:0;transform:scale(.6)}}
+.hero h1 .l:nth-child(2){color:var(--accent)}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.7rem,7vw,5.6rem);line-height:1.25;margin:.35em 0 .3em}
+.hero h1 .l{display:block;animation:slideUp 1s cubic-bezier(.2,.9,.2,1) both}
+.hero h1 .l:nth-child(2){animation-delay:.15s}
+@keyframes slideUp{from{opacity:0;transform:translateY(50px) skewY(4deg)}}
+.lead{font-size:1.12rem;color:var(--muted);max-width:500px;margin:0 0 30px;animation:slideUp 1s .3s both}
+.cta{display:flex;gap:12px;flex-wrap:wrap;animation:slideUp 1s .45s both}
+.trust{display:flex;align-items:center;gap:14px;margin-top:34px;animation:slideUp 1s .6s both}
+.faces{display:flex}
+.faces span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;border:3px solid var(--bg);margin-inline-start:-10px}
+.faces span:first-child{margin:0;background:var(--accent)}.faces span:nth-child(2){color:#032b28;background:var(--aqua)}.faces span:nth-child(3){color:#0a1b3d;background:var(--sun)}
+.trust b{display:block;font-size:1.05rem}.trust small{color:var(--muted)}
+
+.visual{position:relative;aspect-ratio:1;width:min(520px,100%);justify-self:center}
+.blob{position:absolute;inset:9%;overflow:hidden;border-radius:42% 58% 63% 37%/45% 41% 59% 55%;animation:morph 12s ease-in-out infinite,pop2 1.1s .2s cubic-bezier(.3,1.4,.5,1) both;box-shadow:0 40px 80px -30px rgba(47,91,255,.55)}
+@keyframes morph{25%{border-radius:58% 42% 40% 60%/55% 60% 40% 45%}50%{border-radius:40% 60% 55% 45%/40% 50% 50% 60%}75%{border-radius:60% 40% 45% 55%/60% 40% 60% 40%}}
+.lite .blob{animation:pop2 .6s both}
+.blob img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+.orbit{position:absolute;inset:0;border:2px dashed var(--line);border-radius:50%;animation:spin 30s linear infinite}
+.orbit span{position:absolute;width:56px;height:56px;margin:-28px;border-radius:18px;display:grid;place-items:center;font-size:1.7rem;background:var(--card);box-shadow:0 12px 30px -12px rgba(10,27,61,.35);animation:spin 30s linear infinite reverse}
+.orbit span:nth-child(1){top:0;left:50%}.orbit span:nth-child(2){top:50%;left:100%}.orbit span:nth-child(3){top:100%;left:50%}.orbit span:nth-child(4){top:50%;left:0}
+.lite .orbit,.lite .orbit span{animation:none}
+.gcard{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:18px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 18px 40px -20px rgba(10,27,61,.4);font-weight:800;font-size:.9rem;animation:pop2 .8s cubic-bezier(.3,1.6,.5,1) both,bob2 5s ease-in-out infinite}
+.lite .gcard{backdrop-filter:none;animation:pop2 .5s both}
+@keyframes bob2{50%{translate:0 -10px}}
+.gcard img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.gcard small{display:block;color:var(--muted);font-weight:400}
+.gcard.a{bottom:10%;inset-inline-start:-6%;animation-delay:.9s,1.7s}
+.gcard.b{top:12%;inset-inline-end:-4%;animation-delay:1.1s,2.4s}
+.ice{position:absolute;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(180,215,255,.55));border:1px solid rgba(255,255,255,.9);box-shadow:inset -4px -4px 8px rgba(47,91,255,.15);animation:ice 7s ease-in-out infinite}
+.ice:nth-of-type(1){top:4%;inset-inline-start:18%}.ice:nth-of-type(2){bottom:2%;inset-inline-end:22%;width:26px;height:26px;animation-delay:-3s}
+@keyframes ice{50%{transform:translateY(-14px) rotate(25deg)}}
+.lite .ice{animation:none}
+.waves{position:absolute;bottom:-1px;left:0;width:200%;height:90px;z-index:-1}
+.waves path{fill:var(--bg2)}
+.waves g:nth-child(1){opacity:.4;animation:wv 12s linear infinite}.waves g:nth-child(2){animation:wv 8s linear infinite reverse}
+@keyframes wv{to{transform:translateX(-50%)}}
+.lite .waves g{animation:none}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.visual{width:min(380px,86%);order:-1}.gcard{font-size:.78rem;padding:8px 10px}.gcard img{width:34px;height:34px}.orbit span{width:44px;height:44px;margin:-22px;font-size:1.3rem}}
+
+.sec{padding:clamp(70px,10vw,120px) 0;position:relative}
+.alt{background:var(--bg2)}
+.head{text-align:center;margin-bottom:46px}
+.head small{display:inline-block;padding:.35em 1em;border-radius:999px;background:var(--chip);color:var(--daily,var(--accent));font-weight:800;font-size:.85rem}
+.head h2{font-family:var(--display);font-size:clamp(2rem,5vw,3.4rem);line-height:1.35;margin:.4em 0 0}
+.head p{color:var(--muted);max-width:560px;margin:10px auto 0}
+
+/* Bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:16px}
+.tile{border-radius:28px;padding:24px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.tile:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover)}
+.tile h3{font-family:var(--display);font-size:1.25rem;margin:0 0 4px;line-height:1.5}
+.tile p{margin:0;color:var(--muted);font-size:.92rem}
+.tile.big{grid-column:span 2;grid-row:span 2;color:#fff;border:0}
+.tile.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform 1.2s}
+.tile.big:hover img{transform:scale(1.08)}
+.tile.big::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 35%,rgba(7,18,38,.85))}
+.tile.big{isolation:isolate}
+.tile.big h3{font-size:1.9rem}.tile.big p{color:#d7e3f7}
+.tile.blue{background:var(--accent);color:#fff;border:0}.tile.blue p{color:#fff}
+.tile.aq{background:var(--aqua);color:#032b28;border:0}.tile.aq p{color:#0b4b46}
+.tile .ic{position:absolute;top:22px;inset-inline-start:22px;font-size:2.4rem}
+.tile .num{font-family:var(--display);font-size:3.2rem;line-height:1}
+.clock{position:absolute;top:20px;inset-inline-end:20px;width:64px;height:64px;border-radius:50%;border:3px solid currentColor;opacity:.9}
+.clock::before,.clock::after{content:"";position:absolute;left:50%;bottom:50%;width:3px;margin-left:-1.5px;background:currentColor;border-radius:2px;transform-origin:bottom}
+.clock::before{height:22px;animation:spin 6s linear infinite}.clock::after{height:15px;animation:spin 72s linear infinite}
+.chat{position:absolute;top:20px;inset-inline-start:20px;display:grid;gap:6px}
+.chat span{padding:.35em .8em;border-radius:14px 14px 14px 4px;background:var(--chip);font-size:.78rem;font-weight:700;opacity:0;transform:scale(.6);transform-origin:bottom left}
+.tile.in .chat span{animation:pop2 .5s cubic-bezier(.3,1.6,.5,1) forwards}
+.tile.in .chat span:nth-child(2){animation-delay:.5s;background:#25d366;color:#fff;justify-self:end}
+.tile.in .chat span:nth-child(3){animation-delay:1s}
+.flame{display:inline-block;animation:flick 1.2s ease-in-out infinite alternate;transform-origin:bottom}
+@keyframes flick{to{transform:scale(1.15,.9) rotate(-4deg)}}
+.lite .clock::before,.lite .clock::after,.lite .flame{animation:none}
+@media(max-width:860px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.tile{padding:18px}.tile.big{grid-row:span 2}}
+
+/* Steps with drawn path */
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.steps svg.path{position:absolute;top:44px;left:12%;width:76%;height:40px;overflow:visible}
+.steps svg.path path{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:8 10;stroke-dashoffset:1000;transition:stroke-dashoffset 2.4s ease}
+.steps.in svg.path path{stroke-dashoffset:0}
+.step{text-align:center;position:relative}
+.step .dot{width:88px;height:88px;margin:0 auto 18px;border-radius:30px;display:grid;place-items:center;font-size:2.4rem;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -22px rgba(47,91,255,.55);transition:transform .4s}
+.step:hover .dot{transform:rotate(-8deg) scale(1.08)}
+.step b{display:block;font-family:var(--display);font-size:1.3rem}
+.step p{color:var(--muted);margin:.4em auto 0;max-width:260px}
+@media(max-width:760px){.steps{grid-template-columns:1fr;gap:34px}.steps svg.path{display:none}}
+
+/* Coverflow */
+.flow{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px max(16px,calc(50% - 150px));scrollbar-width:none;perspective:1200px}
+.flow::-webkit-scrollbar{display:none}
+.flow a{flex:none;width:300px;scroll-snap-align:center;border-radius:30px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .2s ease-out,box-shadow .3s}
+.flow img{width:100%;aspect-ratio:1;object-fit:cover}
+.flow div{padding:16px 18px}
+.flow b{display:block;font-family:var(--display);font-size:1.1rem}
+.flow span{color:var(--daily,var(--accent));font-weight:800}
+
+/* Market cloud */
+.market{border-radius:36px;padding:clamp(28px,5vw,56px);background:var(--accent);color:#fff;position:relative;overflow:hidden;text-align:center}
+.market h2{font-family:var(--display);font-size:clamp(1.8rem,4.6vw,3rem);margin:0 0 8px;line-height:1.4}
+.market p{opacity:.85;max-width:540px;margin:0 auto 26px}
+.cloud{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:860px;margin:auto}
+.cloud span{padding:.5em 1.1em;border-radius:999px;background:rgba(10,27,61,.2);border:1px solid rgba(255,255,255,.35);font-weight:700;animation:float 4s ease-in-out infinite;animation-delay:calc(var(--i) * -.37s);transition:background .25s,color .25s}
+.cloud span:hover{background:#fff;color:var(--accent)}
+@keyframes float{50%{transform:translateY(-6px)}}
+.lite .cloud span{animation:none}
+.market .btn{margin-top:28px;background:#fff;color:var(--accent)}
+.market .swim{top:18px;color:#fff;opacity:.35}
+
+/* Menu skin */
+.search{background:var(--card)}
+.tab{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.tab.on{background:var(--accent);border-color:var(--accent)}
+.card{box-shadow:0 14px 34px -26px rgba(10,27,61,.5)}
+.add{background:var(--chip);color:var(--daily,var(--accent))}
+
+/* Reviews */
+.revs{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:18px}
+.rc{border-radius:28px;padding:28px;background:var(--card);border:1px solid var(--line)}
+.rc.score{background:var(--accent);color:#fff;border:0;display:grid;place-content:center;text-align:center}
+.rc.score b{font-family:var(--display);font-size:4.4rem;line-height:1.1}
+.rc q{display:block;font-family:var(--display);font-size:1.25rem;line-height:1.8;quotes:"“" "”"}
+.who{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--muted);font-weight:700}
+.who i{font-style:normal;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--chip);color:var(--daily,var(--accent));font-weight:800}
+.stars{color:var(--sun);letter-spacing:3px}
+@media(max-width:860px){.revs{grid-template-columns:1fr}}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cc{border-radius:28px;padding:26px;background:var(--card);border:1px solid var(--line);display:grid;gap:6px;transition:transform .35s,box-shadow .35s,border-color .35s}
+a.cc:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:var(--shadow-hover);border-color:var(--accent)}
+.cc i{font-style:normal;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:1.6rem;background:var(--chip);margin-bottom:8px}
+.cc b{font-family:var(--display);font-size:1.15rem}
+.cc span{color:var(--muted)}
+.soc{grid-column:1/-1;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.soc a{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s}
+.soc a:hover{transform:translateY(-6px) scale(1.08);background:var(--accent);color:#fff}
+.soc svg{width:24px;height:24px;fill:currentColor}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+
+.dev{background:var(--card)}.dev-badge{background:linear-gradient(135deg,var(--accent),var(--aqua));border-radius:28px}
+footer.foot{background:var(--ink);color:var(--bg);padding:70px 0 100px;position:relative;margin-top:60px}
+footer.foot::before{content:"";position:absolute;top:-39px;left:0;right:0;height:40px;background:var(--ink);-webkit-mask:radial-gradient(28px 30px at 50% 0,transparent 98%,#000) 0 0/56px 40px repeat-x;mask:radial-gradient(28px 30px at 50% 0,transparent 98%,#000) 0 0/56px 40px repeat-x}
+footer.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+footer .big{font-family:var(--display);font-size:clamp(2rem,6vw,3.6rem);width:100%;margin-bottom:20px}
+footer .lite-toggle{background:rgba(255,255,255,.1);color:inherit}
+footer .credit a{color:var(--aqua)}
+[data-theme=dark] footer.foot,[data-theme=dark] footer.foot::before{background:#12275a}
+[data-theme=dark] footer.foot{color:var(--ink)}
+</style>
+</head>
+<body data-title-en="Abu Hanin Seafood | Ice Blue">
+<div class="loader" data-loader><div class="bowl"><img src="assets/img/logo.jpg" alt=""></div></div>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/img/logo.jpg" alt=""><span data-en="Abu Hanin Seafood">أسماك أبو حنين</span></a>
+  <nav class="links" data-nav><a href="#why" data-en="Why us">ليه إحنا</a><a href="#how" data-en="How to order">إزاي تطلب</a><a href="#menu-sec" data-en="Menu">المنيو</a><a href="#reviews" data-en="Reviews">الآراء</a><a href="#contact" data-en="Contact">تواصل</a></nav>
+  <div class="ctrls"><a class="btn order" data-ah="wa" data-en="Order">اطلب</a><button class="ctl" data-lang-toggle type="button"></button><button class="ctl" data-theme-toggle type="button"></button><button class="ctl burger" data-menu-toggle type="button" aria-label="القايمة"><i></i><i></i><i></i></button></div>
+</div></header>
+
+<section class="hero" id="top">
+  <div class="mesh"><i></i><i></i><i></i></div>
+  <span class="bub" style="--s:14px;--x:8%;--t:11s;--dl:-2s"></span><span class="bub" style="--s:22px;--x:22%;--t:15s;--dl:-8s"></span><span class="bub" style="--s:10px;--x:46%;--t:9s;--dl:-4s"></span><span class="bub" style="--s:18px;--x:64%;--t:13s;--dl:-10s"></span><span class="bub" style="--s:12px;--x:82%;--t:10s;--dl:-6s"></span><span class="bub" style="--s:26px;--x:94%;--t:17s;--dl:-1s"></span>
+  <div class="wrap">
+    <div>
+      <span class="pill"><i></i><span data-en="Open now, 24 hours a day">مفتوحين دلوقتي، ٢٤ ساعة</span></span>
+      <h1><span class="l" data-en="Fresh fish,">سمك طازة</span><span class="l" data-en="straight off the ice">من على التلج</span></h1>
+      <p class="lead" data-en="Fish, shrimp, crab and seafood tagines — fresh every day, weighed in front of you and cooked the way you love.">أسماك وجمبري وكابوريا وطواجن سي فود — طازة كل يوم، تتوزن قدامك وتتسوى بالطريقة اللي بتحبها.</p>
+      <div class="cta"><a class="btn" href="#menu-sec" data-en="Browse the menu">تصفح المنيو</a><a class="btn aqua" data-ah="wa" data-en="WhatsApp order">اطلب واتساب</a></div>
+      <div class="trust"><div class="faces"><span>M</span><span>R</span><span>+</span></div><div><b><span class="stars">★★★★★</span> 5.0</b><small data-en="Loved by our guests">الزباين بيحبونا</small></div></div>
+    </div>
+    <div class="visual">
+      <div class="orbit"><span>🦐</span><span>🐟</span><span>🦀</span><span>🦑</span></div>
+      <div class="blob"><img src="assets/img/cover-sm.jpg" srcset="assets/img/cover-sm.jpg 900w, assets/img/cover.jpg 1800w" sizes="(max-width:900px) 86vw, 520px" alt="أسماك طازة على التلج" fetchpriority="high"></div>
+      <i class="ice"></i><i class="ice"></i>
+      <div class="gcard a"><img src="assets/img/9f7b6261-3042-4cac-ad2f-d33837903749.jpg" alt=""><div><span data-en="Super Jumbo Shrimp">جمبري سوبر جامبو</span><small data-en="Market price">سعر اليوم</small></div></div>
+      <div class="gcard b"><span style="font-size:1.4rem">⭐</span><div>5.0<small data-en="Guest rating">تقييم الزباين</small></div></div>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 2880 90" preserveAspectRatio="none"><g><path d="M0 40c240-35 480-35 720 0s480 35 720 0 480-35 720 0 480 35 720 0v50H0z"/></g><g><path d="M0 60c240-25 480-25 720 0s480 25 720 0 480-25 720 0 480 25 720 0v30H0z"/></g></svg>
+</section>
+
+<section class="sec alt" id="why"><div class="wrap">
+  <div class="head"><h2 data-split data-en="Everything the sea has, fresh">كل خير البحر… طازة</h2></div>
+  <div class="bento">
+    <div class="tile big reveal"><img src="assets/img/cover-sm.jpg" alt="" loading="lazy"><h3 data-en="Today's catch on ice">صيد النهارده على التلج</h3><p data-en="Mullet, dorade, red snapper, grouper, shrimp and crab — choose and we weigh it in front of you.">بوري، دنيس، مرجان، وقار، جمبري وكابوريا — اختار ونوزن قدامك.</p></div>
+    <div class="tile blue reveal" style="--d:80ms"><span class="clock"></span><h3 data-en="Open 24/7">مفتوحين ٢٤ ساعة</h3><p data-en="Day or night, every day.">بالليل أو بالنهار، كل يوم.</p></div>
+    <div class="tile reveal" style="--d:160ms"><div class="chat"><span data-en="Is the crab fresh? 🦀">الكابوريا طازة؟ 🦀</span><span data-en="Just arrived ✓">لسه واصلة ✓</span><span data-en="Order sent 🎉">الطلب اتبعت 🎉</span></div><h3 data-en="Order on WhatsApp">اطلب على واتساب</h3></div>
+    <div class="tile aq reveal" style="--d:240ms"><span class="num" data-count="19">0</span><h3 data-en="kinds of fish">نوع سمك</h3></div>
+    <div class="tile reveal" style="--d:320ms"><span class="ic flame">🔥</span><h3 data-en="Cooked your way">على مزاجك</h3><p data-en="Grilled, fried, Singari or Sayadeya">مشوي، مقلي، سنجاري أو صيادية</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="how"><div class="wrap">
+  <div class="head"><h2 data-split data-en="How to order">تطلب إزاي؟</h2></div>
+  <div class="steps reveal">
+    <svg class="path" viewBox="0 0 800 40" preserveAspectRatio="none"><path d="M0 20 C 130 -10, 270 50, 400 20 S 670 -10, 800 20"/></svg>
+    <div class="step"><div class="dot">👆</div><b data-en="Pick">اختار</b><p data-en="Browse the menu and tap + on what you crave.">قلّب في المنيو ودوس + على اللي نفسك فيه.</p></div>
+    <div class="step"><div class="dot">✍️</div><b data-en="Customize">ظبّط</b><p data-en="Add notes — grilled, fried, extra rice.">اكتب ملاحظاتك — مشوي، مقلي، أرز زيادة.</p></div>
+    <div class="step"><div class="dot">💬</div><b data-en="Send">ابعت</b><p data-en="One tap sends the full order on WhatsApp.">ضغطة واحدة والطلب كله يتبعت على واتساب.</p></div>
+  </div>
+</div></section>
+
+<section class="sec alt" style="padding-bottom:60px">
+  <div class="wrap"><div class="head"><h2 data-split data-en="Dishes people come back for">أطباق الناس بترجعلها</h2></div></div>
+  <div class="flow" id="flow">
+    <a href="#" data-item="0-4"><img src="assets/img/0974e810-6f06-44c8-8e56-5d5fefd50618.jpg" alt="" loading="lazy"><div><b data-en="Shrimp Tagine">طاجن جمبري</b><span data-en="250 EGP">٢٥٠ ج.م</span></div></a>
+    <a href="#" data-item="2-4"><img src="assets/img/118b40f9-7a8c-4d64-8a86-1a1c9b8a403b.jpg" alt="" loading="lazy"><div><b data-en="Abu Hanin Seafood Soup">شوربة سي فود أبو حنين</b><span data-en="150 EGP">١٥٠ ج.م</span></div></a>
+    <a href="#" data-item="3-1"><img src="assets/img/f5068b3b-77fe-48d4-adb9-5de65c61c801.jpg" alt="" loading="lazy"><div><b data-en="Abu Hanin Rice">أرز أبو حنين</b><span data-en="150 EGP">١٥٠ ج.م</span></div></a>
+    <a href="#" data-item="8-1"><img src="assets/img/9f7b6261-3042-4cac-ad2f-d33837903749.jpg" alt="" loading="lazy"><div><b data-en="Super Jumbo Shrimp">جمبري سوبر جامبو</b><span data-en="Market price">سعر اليوم</span></div></a>
+    <a href="#" data-item="6-1"><img src="assets/img/f4f13e15-ec4c-402b-a4cd-b1f0b380ae0f.jpg" alt="" loading="lazy"><div><b data-en="Shrimp &amp; Crab Meal">وجبة جمبري وكابوريا</b><span data-en="Market price">سعر اليوم</span></div></a>
+    <a href="#" data-item="4-1"><img src="assets/img/c5cda5f0-0dc3-407c-9b12-3bf808921b62.jpg" alt="" loading="lazy"><div><b data-en="Red Seafood Pasta">مكرونة سي فود حمراء</b><span data-en="150 – 200 EGP">١٥٠ – ٢٠٠ ج.م</span></div></a>
+    <a href="#" data-item="6-2"><img src="assets/img/b64f67a8-2ffa-4375-9516-d192afc6a2db.jpg" alt="" loading="lazy"><div><b data-en="1 kg Mullet with Soup">كيلو بوري بالشوربة</b><span data-en="Market price">سعر اليوم</span></div></a>
+  </div>
+</section>
+
+<section class="sec" style="padding-bottom:0"><div class="wrap">
+  <div class="market reveal">
+    <div class="swim"><svg viewBox="0 0 70 34" fill="currentColor"><path d="M10 17C20 4 44 2 58 17 44 32 20 30 10 17Z"/><path d="M10 17 0 8v18Z"/></svg></div>
+    <h2 data-en="Today's fish market">سوق سمك النهارده</h2>
+    <p data-en="All fish, shrimp and crab follow today's market price — ask us for the price and weight before you order.">كل الأسماك والجمبري والكابوريا بسعر السوق النهارده — اسألنا عن السعر والوزن قبل ما تطلب.</p>
+    <div class="cloud" id="cloud"></div>
+    <a class="btn" data-ah="wa" data-en="Ask for today's price">اسأل عن سعر النهارده</a>
+  </div>
+</div></section>
+
+<section id="menu-sec" class="sec" style="padding-bottom:40px">
+  <div class="wrap"><div class="head"><h2 data-split data-en="Pick &amp; order">اختار واطلب</h2><p class="reveal" data-en="“Market price” items are confirmed with you on WhatsApp.">أصناف «سعر اليوم» بنأكد سعرها معاك على واتساب.</p></div></div>
+  <div class="menu-bar"><div class="wrap">
+    <label class="search"><span>🔍</span><input id="search" type="search" placeholder="دور على صنف…" data-en-ph="Search the menu…"></label>
+    <nav id="cats"></nav>
+  </div></div>
+  <div class="wrap"><div id="menu"></div><p id="empty" hidden data-en="No results… try another word">مفيش نتايج… جرب كلمة تانية</p></div>
+</section>
+
+<section class="sec alt" id="reviews"><div class="wrap">
+  <div class="head"><h2 data-split data-en="What guests say">قالوا علينا</h2></div>
+  <div class="revs">
+    <div class="rc score reveal tilt"><b>5.0</b><div class="stars" style="color:#fff">★★★★★</div><span data-en="Guest rating">تقييم الزباين</span></div>
+    <div class="rc reveal tilt" style="--d:100ms"><div class="stars">★★★★★</div><q data-en="The best fish restaurant in Egypt, God bless">احلى مطعم سمك فى مصر اللهم بارك</q><div class="who"><i>M</i>Mostafa Aboria</div></div>
+    <div class="rc reveal tilt" style="--d:200ms"><div class="stars">★★★★★</div><q data-en="Simply amazing">تحفة</q><div class="who"><i>R</i>Rawda</div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="contact"><div class="wrap">
+  <div class="head"><h2 data-split data-en="We're always open">إحنا دايماً فاتحين</h2></div>
+  <div class="contact">
+    <a class="cc reveal" data-ah="phone"><i>📞</i><b data-en="Call us">كلمنا</b><span dir="ltr">0111 414 0652</span></a>
+    <a class="cc reveal" data-ah="wa" style="--d:100ms"><i>💬</i><b data-en="WhatsApp">واتساب</b><span data-en="Orders &amp; today's prices">الطلبات وأسعار النهارده</span></a>
+    <a class="cc reveal" data-ah="maps" style="--d:200ms"><i>📍</i><b data-en="Find us">مكاننا</b><span data-en="Open in Google Maps">افتح على جوجل ماب</span></a>
+    <div class="soc reveal">
+      <a data-ah="facebook" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.2V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6Z"/></svg></a>
+      <a data-ah="youtube" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15V9l5.7 3-5.7 3Z"/></svg></a>
+      <a data-ah="tiktok" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.3 7.3 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5Z"/></svg></a>
+      <a data-ah="wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.2 1.2Z"/></svg></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="dev reveal">
+    <div class="dev-badge">M</div>
+    <div><small style="color:var(--daily,var(--accent));font-weight:800" data-en="About the developer">عن المطوّر</small><h3 data-en="Designed &amp; built by Morfi">تصميم وتطوير Morfi</h3><p data-en="Motion designer, video editor and web developer — turning brands into websites full of motion.">موشن ديزاينر ومونتير فيديو وويب ديفلوبر — بيحوّل البراندات لمواقع مليانة حركة.</p><div class="dev-tags"><span>Motion Design</span><span>Video Editing</span><span>Web Development</span></div></div>
+    <a class="btn" href="https://morfi28i.github.io/portfolio/" target="_blank" rel="noopener" data-en="See Morfi's portfolio">شوف بورتفوليو Morfi</a>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div class="big" data-en="Abu Hanin Seafood 🐟">أسماك أبو حنين 🐟</div>
+  <span><span data-en="© Abu Hanin Seafood">© أسماك أبو حنين</span> <span data-ah="year"></span></span>
+  <span class="credit">Designed &amp; developed by <a href="https://morfi28i.github.io/portfolio/" target="_blank" rel="noopener">Morfi</a></span>
+  <button class="lite-toggle" data-lite-toggle type="button"></button>
+</div></footer>
+
+<script src="assets/data.js"></script>
+<script>
+// Fish names cloud from the fish category (both languages kept on each chip)
+document.getElementById('cloud').innerHTML = AH.cats.find(c => c.en === 'Fish').items.map((i, k) => `<span style="--i:${k}" data-en="${i.en}">${i.n}</span>`).join('');
+</script>
+<script src="assets/core.js"></script>
+<script>
+// Coverflow: cards tilt in 3D by their distance from the strip centre (full mode only)
+(() => {
+  const f = document.getElementById('flow'), cards = [...f.children]; let ticking = false;
+  const upd = () => {
+    ticking = false; if (AHX.lite) { cards.forEach(c => c.style.transform = ''); return; }
+    const mid = f.getBoundingClientRect().left + f.clientWidth / 2;
+    for (const c of cards) {
+      const r = c.getBoundingClientRect(), d = Math.max(-1, Math.min(1, (r.left + r.width / 2 - mid) / (f.clientWidth / 1.6)));
+      c.style.transform = `rotateY(${d * -28}deg) scale(${1 - Math.abs(d) * .12}) translateZ(${-Math.abs(d) * 60}px)`;
+      c.style.opacity = 1 - Math.abs(d) * .35;
+    }
+  };
+  f.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+  addEventListener('resize', upd, { passive: true });
+  // Start in the middle so there are cards on both sides
+  requestAnimationFrame(() => { f.scrollLeft = (f.scrollWidth - f.clientWidth) / 2 * (document.dir === 'rtl' ? -1 : 1); upd(); });
+})();
+</script>
+</body>
+</html>
